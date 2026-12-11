@@ -586,6 +586,21 @@
       margin-top: 0.08em;
     }
 
+    html[lang="zh"] #s2Main {
+      display: flex;
+      flex-direction: column;
+    }
+
+    html[lang="zh"] #s2Line2 {
+      order: -1;
+      margin-top: 0;
+      margin-bottom: 0.08em;
+    }
+
+    html[lang="zh"] #s2Line1 {
+      margin-top: 0;
+    }
+
     #s1Prefix:empty,
     #s1TodayPrefix:empty,
     #s2Prefix:empty,
@@ -4140,20 +4155,20 @@
         s1AgeSuffix: '岁。',
         s1Note: '输入年龄或点击 − / + · 继续向下滚动',
         s2Kicker: '转折点',
-        s2Prefix: () => '我开始选择',
-        dietBtn: () => ({ vegetarian: '素食', vegan: '纯素' }),
-        s2PostDiet: '生活，',
-        s2MeatPrefix: '我一直保持',
-        s2MeatStrong: () => '肉食习惯，',
-        s2AgePrefix: '是在',
-        s2AgeSuffix: '岁那年。',
+        s2Prefix: () => '开始选择',
+        dietBtn: () => ({ vegetarian: '蛋奶素', vegan: '纯素' }),
+        s2PostDiet: '生活。',
+        s2MeatPrefix: '仍保持',
+        s2MeatStrong: () => '肉食习惯。',
+        s2AgePrefix: '我在',
+        s2AgeSuffix: '岁那年，',
         s2Note: (y) => `在这条路上已走过 ${y} 年`,
         s2NoteMeat: (cAge) => `至今 ${cAge} 年保持肉食`,
         s3Kicker: '截至今日',
         s3Live: '实时',
         unitTonnes: '吨',
         unitLitres: '升',
-        s3Lead: (y, dietLabel) => `选择<span id="soFarDietText">${dietLabel}</span>以来的 <strong id="soFarYearsText">${y} 年</strong>间，这是我所挽救的一切：<sup class="lead-star">*</sup>`,
+        s3Lead: (y, dietLabel) => `这是我选择<span id="soFarDietText">${dietLabel}</span>以来的 <strong id="soFarYearsText">${y} 年</strong>间所挽救的一切：<sup class="lead-star">*</sup>`,
         s3LeadMeat: (cAge) => `在迄今为止的人生中（作为肉食者的 <strong id="soFarYearsText">${cAge} 年</strong>），这是我所消耗的一切：<sup class="lead-star">*</sup>`,
         s3Labels: {
           spared: [
@@ -4175,20 +4190,20 @@
         },
         s3Subs: {
           spared: (soFar, perDay, s3Rate, daysSea) => [
-            `${soFar.chickens.toLocaleString()} 只鸡 · ${soFar.burgers.toLocaleString()} 个牛肉汉堡 · ${(soFar.porkMeals + soFar.lambMeals).toLocaleString()} 顿猪羊肉餐`,
-            `${soFar.finfish.toLocaleString()} 条鱼类 · ${soFar.shellfish.toLocaleString()} 只虾蟹贝类（每 ${daysSea} 天多挽救 1 只）`,
-            `每天减少 +${perDay(s3Rate.co2Tonnes * 1000)} kg CO₂e 排放`,
-            `${(soFar.landM2 / 10000).toFixed(2)} 公顷（每天多保护 +${perDay(s3Rate.landM2)} m²）`,
-            `每天节省 +${perDay(s3Rate.grainKg)} kg 动物饲料`,
-            `每天节约 +${Math.round(soFar.waterPerSec * 86400).toLocaleString()} 升（每秒 +${soFar.waterPerSec.toFixed(3)} 升）`
+            `${soFar.chickens.toLocaleString()} 只鸡 · ${Math.round(soFar.burgers * 0.25 * 0.4536).toLocaleString()} 公斤牛肉 · ${(soFar.porkMeals + soFar.lambMeals).toLocaleString()} 份猪羊肉`,
+            `${soFar.finfish.toLocaleString()} 条鱼类 · ${soFar.shellfish.toLocaleString()} 只虾蟹贝类（每 ${daysSea} 天挽救 1 只）`,
+            `每天减少 ${perDay(s3Rate.co2Tonnes * 1000)} kg CO₂e 排放`,
+            `${(soFar.landM2 / 10000).toFixed(2)} 公顷（每天保护 ${perDay(s3Rate.landM2)} m²）`,
+            `每天节省 ${perDay(s3Rate.grainKg)} kg 动物饲料`,
+            `每天节约 ${Math.round(soFar.waterPerSec * 86400).toLocaleString()} 升（每秒 ${soFar.waterPerSec.toFixed(3)} 升）`
           ],
           meat: (soFar, perDay, s3Rate) => [
-            `${soFar.chickens.toLocaleString()} 只鸡 · ${soFar.burgers.toLocaleString()} 个牛肉汉堡 · ${(soFar.porkMeals + soFar.lambMeals).toLocaleString()} 顿猪羊肉餐`,
+            `${soFar.chickens.toLocaleString()} 只鸡 · ${Math.round(soFar.burgers * 0.25 * 0.4536).toLocaleString()} 公斤牛肉 · ${(soFar.porkMeals + soFar.lambMeals).toLocaleString()} 份猪羊肉`,
             `已消耗 ${soFar.finfish.toLocaleString()} 条鱼类 · ${soFar.shellfish.toLocaleString()} 只虾蟹贝类`,
-            `每天产生 +${perDay(s3Rate.co2Tonnes * 1000)} kg CO₂e 排放`,
+            `每天产生 ${perDay(s3Rate.co2Tonnes * 1000)} kg CO₂e 排放`,
             `占用 ${(soFar.landM2 / 10000).toFixed(2)} 公顷森林与牧场`,
-            `每天消耗 +${perDay(s3Rate.grainKg)} kg 动物饲料`,
-            `每天消耗 +${Math.round(soFar.waterPerSec * 86400).toLocaleString()} 升（每秒 +${soFar.waterPerSec.toFixed(3)} 升）`
+            `每天消耗 ${perDay(s3Rate.grainKg)} kg 动物饲料`,
+            `每天消耗 ${Math.round(soFar.waterPerSec * 86400).toLocaleString()} 升（每秒 ${soFar.waterPerSec.toFixed(3)} 升）`
           ]
         },
         shareCarousel: '生成分享卡片',
@@ -4236,7 +4251,7 @@
         },
         s4Subs: {
           spared: (life) => [
-            `${life.chickens.toLocaleString()} 只鸡 · ${life.burgers.toLocaleString()} 个牛肉汉堡 · ${(life.porkMeals + life.lambMeals).toLocaleString()} 顿猪羊肉餐`,
+            `${life.chickens.toLocaleString()} 只鸡 · ${Math.round(life.burgers * 0.25 * 0.4536).toLocaleString()} 公斤牛肉 · ${(life.porkMeals + life.lambMeals).toLocaleString()} 份猪羊肉`,
             `${life.finfish.toLocaleString()} 条鱼类 · ${life.shellfish.toLocaleString()} 只虾蟹贝类`,
             `相当于 ${Math.round(life.co2 / 0.9)} 次跨大西洋航班的排放`,
             `将 ${(life.landM2 / 10000).toFixed(1)} 公顷土地归还自然`,
@@ -4244,7 +4259,7 @@
             `相当于 ${(life.waterLitres / 2500000).toFixed(1)} 座奥运标准泳池`
           ],
           meat: (life) => [
-            `${life.chickens.toLocaleString()} 只鸡 · ${life.burgers.toLocaleString()} 个牛肉汉堡 · ${(life.porkMeals + life.lambMeals).toLocaleString()} 顿猪羊肉餐`,
+            `${life.chickens.toLocaleString()} 只鸡 · ${Math.round(life.burgers * 0.25 * 0.4536).toLocaleString()} 公斤牛肉 · ${(life.porkMeals + life.lambMeals).toLocaleString()} 份猪羊肉`,
             `消耗 ${life.finfish.toLocaleString()} 条鱼类 · ${life.shellfish.toLocaleString()} 只虾蟹贝类`,
             `相当于 ${Math.round(life.co2 / 0.9)} 次跨大西洋航班的排放`,
             `为放牧与饲料开垦 ${(life.landM2 / 10000).toFixed(1)} 公顷土地`,
@@ -4253,20 +4268,20 @@
           ]
         },
         veganBtn: {
-          meatReset: '← 切换回我的素食 / 纯素轨迹',
-          meatDelta: (a, c) => `切换回素食可挽救 ${a} 只陆生动物并减少 ${c} 吨 CO₂e`,
+          meatReset: '← 切换回我的蛋奶素 / 纯素轨迹',
+          meatDelta: (a, c) => `切换回蛋奶素可挽救 ${a} 只陆生动物并减少 ${c} 吨 CO₂e 的排放`,
           asVegan: '✓ 当前按纯素显示（点击可与蛋奶素对比）',
-          asVeganDelta: (a, c) => `纯素比蛋奶素在一生中多挽救 +${a} 只动物，多减少 +${c} 吨 CO₂e`,
+          asVeganDelta: (a, c) => `纯素比蛋奶素在一生中多挽救 ${a} 只动物，多减少 ${c} 吨 CO₂e 的排放`,
           previewVegan: '✓ 正在预览纯素饮食的影响（点击恢复）',
-          previewDelta: (a, c) => `选择纯素可额外多挽救 +${a} 只陆生动物，多减少 +${c} 吨 CO₂e`,
+          previewDelta: (a, c) => `选择纯素可额外多挽救 ${a} 只陆生动物，多减少 ${c} 吨 CO₂e 的排放`,
           askVegan: '→ 如果我选择纯素（Vegan）会怎样？',
-          askDelta: (a, c) => `转为纯素可在我的一生中多挽救 +${a} 只动物，多减少 +${c} 吨 CO₂e`
+          askDelta: (a, c) => `转为纯素可在我的一生中多挽救 ${a} 只动物，多减少 ${c} 吨 CO₂e 的排放`
         },
         s5HeadingSpared: '我所挽救的一切',
         s5HeadingMeat: '如果我一直保持肉食',
         modeBtns: { mine: '我的轨迹', vegan: '按纯素查看', meat: '按肉食者查看' },
         sexNoun: { man: '男性', woman: '女性', nonbinary: '非二元性别' },
-        dietCap: () => ({ vegetarian: '素食', vegan: '纯素' }),
+        dietCap: () => ({ vegetarian: '蛋奶素', vegan: '纯素' }),
         s5SummarySpared: (sexL, cAge, dL, sAge, ySoFar, yLife) =>
           `${sexL} · ${cAge} 岁 · ${sAge} 岁起${dL}（至今 ${ySoFar} 年 · 一生 ${yLife} 年）`,
         s5SummaryMeat: (sexL, cAge, exp) =>
